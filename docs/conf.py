@@ -21,8 +21,8 @@ try:
     version = __version__
     release = __version__
 except ImportError:
-    version = '1.0.2'
-    release = '1.0.2'
+    version = '1.0.4'
+    release = '1.0.4'
 
 # -- General configuration ---------------------------------------------------
 

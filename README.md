@@ -303,6 +303,12 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Changelog
 
+### v1.0.4
+
+- Fixed: one send could deliver and charge for the same SMS up to 4 times, because the client repeated it after timeouts, dropped connections and server errors. Upgrading is recommended.
+- Server errors and timeouts now raise straight away, and say that the SMS may have been sent. Check before sending it again.
+- Retries still happen when the connection was never made, and on rate limits (429).
+
 ### v1.0.3
 
 * Added Read the Docs documentation support:
