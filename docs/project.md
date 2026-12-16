@@ -106,8 +106,8 @@ beem-sms send --sender "YourApp" --message "Hello!" \
 ### Bulk SMS
 ```python
 results = client.send_bulk_sms(
-    "YourApp", 
-    ["+255742892731", "+255783346386"], 
+    "YourApp",
+    ["+255742892731", "+255783346386"],
     "Bulk message"
 )
 ```

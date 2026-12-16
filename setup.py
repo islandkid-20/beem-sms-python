@@ -24,7 +24,7 @@ setup(
     long_description=long_description,
     long_description_content_type="text/markdown",
     url="https://github.com/islandkid-20/beem-sms-python",
-    packages=find_packages(),
+    packages=find_packages(include=["beem_sms", "beem_sms.*"]),
     classifiers=[
         "Development Status :: 5 - Production/Stable",
         "Intended Audience :: Developers",
