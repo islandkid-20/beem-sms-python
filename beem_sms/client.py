@@ -97,14 +97,24 @@ class BeemSMSClient:
         return logger
 
     def _setup_session(self, max_retries: int) -> requests.Session:
-        """Setup requests session with retry strategy"""
+        """Setup requests session with retry strategy
+
+        Beem has no way to mark a repeated request as the same send. So a request
+        is repeated only when it never reached Beem (the connection failed) or
+        was refused for arriving too fast (429). After a timeout, a dropped
+        connection or a server error the SMS may already have been sent, and
+        repeating it could send and charge twice.
+        """
         session = requests.Session()
 
         retry_strategy = Retry(
             total=max_retries,
+            read=False,
+            other=0,
             backoff_factor=1,
-            status_forcelist=[429, 500, 502, 503, 504],
+            status_forcelist=[429],
             allowed_methods=["POST"],
+            raise_on_status=False,
         )
 
         adapter = HTTPAdapter(max_retries=retry_strategy)
@@ -189,6 +199,13 @@ class BeemSMSClient:
             error_msg = "Rate limit exceeded. Please try again later."
             self.logger.warning(error_msg)
             raise APIError(error_msg)
+        elif response.status_code in (500, 502, 503, 504):
+            error_msg = (
+                f"Beem server error. Status: {response.status_code}. "
+                "The SMS may have been sent; check before sending it again."
+            )
+            self.logger.error(error_msg)
+            raise APIError(error_msg)
         else:
             error_msg = f"API request failed. Status: {response.status_code}"
             self.logger.error(f"{error_msg}. Response: {response.text}")
@@ -242,7 +259,10 @@ class BeemSMSClient:
             return result
 
         except requests.exceptions.Timeout:
-            error_msg = f"Request timeout after {self.timeout} seconds"
+            error_msg = (
+                f"Request timeout after {self.timeout} seconds. "
+                "The SMS may have been sent; check before sending it again."
+            )
             self.logger.error(error_msg)
             raise NetworkError(error_msg)
         except requests.exceptions.ConnectionError as e:

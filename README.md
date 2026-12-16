@@ -7,7 +7,7 @@ A professional Python SDK for sending SMS via the Beem SMS API. This package pro
 - **Easy to use** - Simple, intuitive API
 - **Robust error handling** - Comprehensive exception handling and validation
 - **Phone number validation** - Built-in phone number validation and formatting
-- **Retry logic** - Automatic retry on failures with exponential backoff
+- **Safe retries** - Retries only when the SMS cannot have been sent already, so customers never get it twice
 - **Logging support** - Detailed logging for debugging and monitoring
 - **Type hints** - Full type hint support for better IDE experience
 - **Security** - Secure credential handling
@@ -207,7 +207,7 @@ client = BeemSMSClient(
     secret_key="your_secret_key",
     base_url="https://custom-endpoint.com/v1/send",  # Custom endpoint
     timeout=60,  # 60 second timeout
-    max_retries=5,  # 5 retry attempts
+    max_retries=5,  # 5 retries, only when the SMS cannot have been sent
     logger=logger  # Custom logger
 )
 ```
