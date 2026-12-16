@@ -6,9 +6,5 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
-  - package-ecosystem: pip
-    directory: /
-    schedule:
-      interval: weekly
-    cooldown:
-      default-days: 7
+# No pip updates: Dependabot moves the versions locked for old Pythons to
+# releases that do not support them. SECURITY.md shows how to update the lock.

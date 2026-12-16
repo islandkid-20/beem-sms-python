@@ -18,7 +18,9 @@ Commit hooks can be skipped, so CI repeats them. Turn the hooks on with `pre-com
 - Development and release tools are locked in `requirements-lock.txt` to exact versions and hashes. They install from wheels only, so no package's setup script runs.
 - Locked versions are at least 7 days old when chosen. Most hijacked releases are found and removed sooner.
 - `pip-audit` reads the OSV database, which lists malicious releases as well as vulnerable ones. Its default source misses releases PyPI has removed.
-- The audit covers current Python versions. Test tools locked for Python 3.8 and 3.9 can be older, because newer ones no longer support those versions.
+- `python scripts/audit_lock.py` gives `pip-audit` every locked version, including those meant for another Python or system.
+- **Use Python 3.10 or newer if you can.** On Python 3.8 and 3.9, the newest `requests` and `urllib3` that install have known vulnerabilities, and the fixed versions need Python 3.10. The audit lists these and other old versions it accepts.
+- The commit hooks need Python 3.11 or newer.
 - `python scripts/security_scan.py --installed` finds packages changed after installing, and code that runs whenever Python starts.
 
 To update the lock, with [uv](https://docs.astral.sh/uv/) 0.9.17 or newer:

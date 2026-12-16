@@ -9,10 +9,10 @@ repos:
         types: [file]
       - id: package-audit
         name: malicious or vulnerable packages
-        entry: pip-audit -s osv --disable-pip --require-hashes -r requirements-lock.txt
+        entry: python scripts/audit_lock.py
         language: python
         additional_dependencies: [pip-audit==2.10.1]
-        files: ^(requirements.*\.txt|pyproject\.toml|setup\.py)$
+        files: ^(requirements.*\.txt|pyproject\.toml|setup\.py|scripts/audit_lock\.py)$
         pass_filenames: false
       - id: bandit
         name: unsafe code
