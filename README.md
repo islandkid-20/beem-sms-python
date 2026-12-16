@@ -63,7 +63,7 @@ from beem_sms import BeemSMSClient
 with BeemSMSClient("api_key", "secret_key") as client:
     response = client.send_sms(
         source_addr="YourApp",
-        dest_addr="+255742892731", 
+        dest_addr="+255742892731",
         message="Hello World!"
     )
 ```
@@ -308,6 +308,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - Fixed: one send could deliver and charge for the same SMS up to 4 times, because the client repeated it after timeouts, dropped connections and server errors. Upgrading is recommended.
 - Server errors and timeouts now raise straight away, and say that the SMS may have been sent. Check before sending it again.
 - Retries still happen when the connection was never made, and on rate limits (429).
+- The package no longer installs its `tests` folder.
 
 ### v1.0.3
 

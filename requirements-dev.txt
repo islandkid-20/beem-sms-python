@@ -7,10 +7,12 @@ isort>=5.12.0
 flake8>=5.0
 mypy>=1.0
 types-requests>=2.28.0
-pre-commit>=2.20
-sphinx>=5.0
-sphinx-rtd-theme>=1.0
+pre-commit>=2.20; python_version >= "3.10"
+sphinx>=5.0; python_version >= "3.10"
+sphinx-rtd-theme>=1.0; python_version >= "3.10"
 setuptools
 build
-twine
+twine; python_version >= "3.10"
 wheel
+pip-audit>=2.7; python_version >= "3.10"
+bandit>=1.7; python_version >= "3.10"
